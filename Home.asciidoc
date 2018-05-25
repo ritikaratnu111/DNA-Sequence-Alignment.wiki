@@ -1,0 +1,177 @@
+Welcome to the DNA-Sequence-Alignment wiki!
+#include <iostream>
+#include <fstream>
+#include <string>
+
+using namespace std;
+
+class s_reads
+{
+private:
+	string read, reverse, complement, rev_complement;
+
+
+public:
+	void getdata()
+	{
+		cout << endl << "Enter the sequencing read:";
+		getline(cin,read) ;
+		reverse = read;
+		complement = read;
+		rev_complement = read;
+	}
+
+	void setdata(string r)
+	{
+		read = r;
+		reverse = read;
+		complement = read;
+		rev_complement = read;
+	}
+
+	void displaydata()
+	{
+		cout << endl << "sequencing read:" << read;
+		cout << endl << "reverse of read:" << reverse;
+		cout << endl << "complement read:" << complement;
+		cout << endl << "re-comp of read:" << rev_complement;
+
+	}
+
+	void get_reverse()
+	{
+		for (int i=0; i<read.length(); i++)
+			reverse[i] = read[read.length() -1 - i];
+		//cout << endl << "Reverse:" << reverse;
+	}
+
+
+	char base_complement (char a)
+	{
+		char comp;
+		switch (a)
+		{
+			case 'A': comp = 'T';
+			break;
+	       	case 'C': comp = 'G';
+	        break;
+	       	case 'G': comp = 'C';
+	        break;
+	        case 'T': comp = 'A';
+	        break;
+	       	default: comp = 'N';
+	        break;
+		}
+		return comp;
+	}
+	
+	void get_complement()
+	{
+		for (int i=0; i<read.length(); i++)
+			complement[i] = base_complement(read[i]);
+	}
+
+	void get_rev_complement()
+	{
+		for (int i=0; i<read.length(); i++)
+			rev_complement[i] = base_complement(read[read.length()-1-i]);
+	}
+
+	string ret_read()
+	{
+		return read;
+	}
+	
+	string ret_complement()
+	{
+		return complement;
+	}
+	
+	string ret_reverse()
+	{
+		return reverse;
+	}
+	
+	string ret_rev_complement()
+	{
+		return rev_complement;
+	}
+	
+	void get_all()
+	{
+		get_reverse();
+		get_complement();
+		get_rev_complement();
+		//displaydata();
+	}
+
+	string get_prefix(int len)
+	{
+		// int len;
+		// cout << endl << "Enter prefix length:";
+		// cin >> len;
+
+		if (len <= read.length())
+		{
+			cout << endl << read.substr(0,len);
+			return read.substr(0,len);
+		}
+
+		else 
+			cout << endl << "Input length longer than string";
+
+	}
+
+	string get_suffix(int len)
+	{
+		// int len;
+		// cout << endl << "Enter suffix length:";
+		// cin >> len;
+		
+		if (len <= read.length())
+		{
+			cout << endl << read.substr(read.length()-len,read.length());
+			return read.substr(read.length()-len,read.length());
+		}
+
+		else 
+			cout << endl << "Input length longer than string";
+
+	}
+
+};
+
+
+
+int main()
+{
+	s_reads r1;
+	string prefix,suffix;
+
+	const int MAX = 152;
+	char str[MAX];
+
+	ofstream outfile ("file2.txt");
+
+	ifstream infile ("file2.fastq");
+	
+	while (!infile.eof())
+	{
+		infile.getline (str,MAX);
+		infile.getline (str,MAX);
+		r1.setdata(str);
+		r1.get_all();
+		outfile << r1.ret_read() << endl;
+		outfile << r1.ret_complement() << endl;
+		outfile << r1.ret_reverse() << endl;
+		outfile << r1.ret_rev_complement() << endl << endl;
+		infile.getline (str,MAX);
+		infile.getline (str,MAX);
+
+	}
+	// r1.getdata();
+	// r1.get_all();
+	// prefix = r1.get_prefix(2);
+	// suffix = r1.get_suffix(2);
+	return 0;
+}
